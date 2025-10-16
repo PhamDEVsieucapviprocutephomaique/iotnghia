@@ -1,4 +1,13 @@
-// Header.scss
+// Header.scss (Phong cách Deep Cool Grey - Lạnh và Chuyên nghiệp)
+
+// Định nghĩa biến màu sắc (Tương thích với Homescss.scss mới nhất)
+$primary-dark: #2c3a4d; // Deep Slate Grey
+$secondary-dark: #3a475a; // Slightly Lighter Deep Grey (Nền Header)
+$accent-cyan: #00e6e6; // Electric Cyan
+$text-light: #f0f6f9; // Màu chữ sáng
+$border-dark: #5c6a7d; // Màu border/divider mờ
+$shadow-color: rgba(0, 0, 0, 0.4);
+
 * {
   margin: 0;
   padding: 0;
@@ -9,11 +18,13 @@
   display: flex;
   width: 100%;
   height: 60px;
-  background-color: #f8f9fa;
-  border-bottom: 1px solid #e9ecef;
+  // THAY ĐỔI: Nền Header sử dụng Deep Grey
+  background-color: $secondary-dark;
+  border-bottom: 3px solid $accent-cyan; // Viền dưới nổi bật
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); // Shadow nhẹ nhàng hơn
 
   .header-part {
     height: 100%;
@@ -22,71 +33,67 @@
     justify-content: center;
     padding: 0 15px;
     text-decoration: none;
-    color: #333;
-    font-weight: 500;
+    // THAY ĐỔI: Chữ màu trắng lạnh
+    color: $text-light;
+    font-weight: 600; // Đậm hơn
     transition: all 0.3s ease;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    background-color: transparent; // Bỏ background mặc định
 
     &:hover {
-      opacity: 0.8;
+      opacity: 1;
       transform: translateY(-2px);
+      background-color: rgba(0, 230, 230, 0.1); // Hover màu Cyan mờ
     }
+
+    // Thiết lập viền giữa các phần tử rõ ràng hơn
+    border-right: 1px solid $border-dark;
 
     &.part1 {
-      background-color: rgba(128, 128, 128, 0.1);
+      // Background màu nhấn mờ
+      background-color: rgba(0, 230, 230, 0.05);
       flex: 1;
-      // background-color: #e3f2fd;
-      border-bottom: 1px solid;
-      border-right: 0.5px solid;
-      border-color: black;
+      border-left: 1px solid $border-dark; // Thêm border trái
     }
-    &.part1:hover {
-      flex: 1;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3),
-        0 20px 50px rgba(0, 0, 0, 0.25), 0 30px 75px rgba(0, 0, 0, 0.2),
-        0 0 0 1px rgba(0, 0, 0, 0.1) !important;
-    }
-
-    &.part2 {
-      //   background-color: #f3e5f5;
-      background-color: rgba(128, 128, 128, 0.1);
-      flex: 1;
-      border-bottom: 1px solid;
-      border-right: 0.5px solid;
-      border-color: black;
-    }
-    &.part2:hover {
-      flex: 1;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3),
-        0 20px 50px rgba(0, 0, 0, 0.25), 0 30px 75px rgba(0, 0, 0, 0.2),
-        0 0 0 1px rgba(0, 0, 0, 0.1) !important;
-    }
-
-    &.part3 {
-      //   background-color: #e8f5e9;
-      background-color: rgba(128, 128, 128, 0.1);
-      flex: 1;
-      border-bottom: 1px solid;
-      border-right: 0.5px solid;
-      border-color: black;
-    }
-    &.part3:hover {
-      flex: 1;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3),
-        0 20px 50px rgba(0, 0, 0, 0.25), 0 30px 75px rgba(0, 0, 0, 0.2),
-        0 0 0 1px rgba(0, 0, 0, 0.1) !important;
-    }
+    // Loại bỏ background cũ
+    &.part2,
+    &.part3,
     &.part4 {
-      //   background-color: #fff3e0;
-      background-color: rgba(128, 128, 128, 0.1);
+      background-color: transparent;
       flex: 1;
-      border-bottom: 1px solid;
-      border-color: black;
     }
-    &.part4:hover {
+
+    // Loại bỏ viền dưới vì đã có main-header
+    border-bottom: none !important;
+
+    // Hiệu ứng hover nổi bật
+    &:hover {
       flex: 1;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3),
-        0 20px 50px rgba(0, 0, 0, 0.25), 0 30px 75px rgba(0, 0, 0, 0.2),
-        0 0 0 1px rgba(0, 0, 0, 0.1) !important;
+      // Shadow nổi bật hơn với màu nhấn
+      box-shadow: 0 0 20px rgba($accent-cyan, 0.5) inset;
+    }
+
+    // Xóa border phải cho part4
+    &.part4 {
+      border-right: none;
+    }
+
+    // Đảm bảo hover vẫn hoạt động tốt cho từng part
+    &.part1:hover,
+    &.part2:hover,
+    &.part3:hover,
+    &.part4:hover {
+      box-shadow: 0 0 20px rgba($accent-cyan, 0.3) inset;
+      background-color: rgba(0, 230, 230, 0.1);
+      transform: translateY(0); // Bỏ hiệu ứng translateY trên hover box-shadow
+    }
+
+    // Tăng cường sự khác biệt cho các phần tử
+    &.active {
+      background-color: $primary-dark;
+      border-right: 1px solid $primary-dark;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
     }
   }
 }

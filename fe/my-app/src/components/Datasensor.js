@@ -442,7 +442,7 @@ const Datasensor = () => {
 
         <div className="pagination-controls">
           <div className="page-size-selector">
-            <label>Show: </label>
+            <label style={{ color: "white" }}>Show: </label>
             <div className="page-size-control">
               <button
                 className="page-size-btn"

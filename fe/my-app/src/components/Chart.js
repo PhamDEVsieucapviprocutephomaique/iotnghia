@@ -22,7 +22,8 @@ ChartJS.register(
   Legend
 );
 
-const Chart = ({ isDarkMode = false }) => {
+const Chart = ({ isDarkMode = true }) => {
+  // Mặc định isDarkMode = true để áp dụng theme tối/lạnh
   const [sensorData, setSensorData] = useState({
     labels: [],
     light: [],
@@ -30,9 +31,20 @@ const Chart = ({ isDarkMode = false }) => {
     humidity: [],
   });
 
+  // Định nghĩa các màu sắc mới cho Dark/Cool Theme
+  const COLOR_TEXT_LIGHT = "#f0f6f9"; // Trắng lạnh (Text/Axis Ticks)
+  const COLOR_GRID_LINE = "rgba(255, 255, 255, 0.15)"; // Đường lưới sáng hơn
+  const COLOR_BG_TOOLTIP = "rgba(0, 0, 0, 0.85)"; // Nền Tooltip đậm hơn
+
+  // Các màu sắc của Line Chart
+  const COLOR_LIGHT_LINE = "#f1c40f"; // Vàng Ánh sáng (Giữ nguyên từ Header Item)
+  const COLOR_TEMP_LINE = "#e74c3c"; // Đỏ Sâu (Giữ nguyên từ Header Item)
+  const COLOR_HUMIDITY_LINE = "#00e6e6"; // Electric Cyan (Màu nhấn mới)
+
   useEffect(() => {
     const fetchChartData = async () => {
       try {
+        // Gán cứng URL để dễ test/deploy, nhưng nên dùng biến môi trường
         const res = await fetch("http://192.168.70.133:8000/api/datasensor/");
         const allData = await res.json();
 
@@ -63,53 +75,56 @@ const Chart = ({ isDarkMode = false }) => {
     labels: sensorData.labels,
     datasets: [
       {
-        label: "Cường độ ánh sáng (lux)",
+        label: "LIGHT",
         data: sensorData.light,
-        borderColor: "rgb(255, 193, 7)",
-        backgroundColor: "rgba(255, 193, 7, 0.1)",
-        borderWidth: 2,
+        // THAY ĐỔI: Màu line sắc nét hơn
+        borderColor: COLOR_LIGHT_LINE,
+        backgroundColor: "rgba(241, 196, 15, 0.1)", // Background sáng nhẹ
+        borderWidth: 3, // Đường line đậm hơn
         fill: true,
         tension: 0.4,
-        pointBackgroundColor: "rgb(255, 152, 0)",
+        pointBackgroundColor: COLOR_LIGHT_LINE,
         pointBorderColor: "#fff",
         pointBorderWidth: 2,
-        pointRadius: 4,
-        pointHoverRadius: 6,
+        pointRadius: 5, // Điểm lớn hơn
+        pointHoverRadius: 8, // Hiệu ứng hover nổi bật
         yAxisID: "y",
       },
       {
-        label: "Nhiệt độ (°C)",
+        label: "Temperature",
         data: sensorData.temperature,
-        borderColor: "rgb(255, 99, 132)",
-        backgroundColor: "rgba(255, 99, 132, 0.1)",
-        borderWidth: 2,
+        // THAY ĐỔI: Màu line sắc nét hơn
+        borderColor: COLOR_TEMP_LINE,
+        backgroundColor: "rgba(231, 76, 60, 0.1)",
+        borderWidth: 3,
         fill: false,
         tension: 0.4,
-        pointBackgroundColor: "rgb(255, 99, 132)",
+        pointBackgroundColor: COLOR_TEMP_LINE,
         pointBorderColor: "#fff",
         pointBorderWidth: 2,
-        pointRadius: 4,
-        pointHoverRadius: 6,
+        pointRadius: 5,
+        pointHoverRadius: 8,
         yAxisID: "y1",
       },
       {
-        label: "Độ ẩm (%)",
+        label: "Humidity",
         data: sensorData.humidity,
-        borderColor: "rgb(54, 162, 235)",
-        backgroundColor: "rgba(54, 162, 235, 0.1)",
-        borderWidth: 2,
+        // THAY ĐỔI: Màu line Electric Cyan
+        borderColor: COLOR_HUMIDITY_LINE,
+        backgroundColor: "rgba(0, 230, 230, 0.1)",
+        borderWidth: 3,
         fill: false,
         tension: 0.4,
-        pointBackgroundColor: "rgb(54, 162, 235)",
+        pointBackgroundColor: COLOR_HUMIDITY_LINE,
         pointBorderColor: "#fff",
         pointBorderWidth: 2,
-        pointRadius: 4,
-        pointHoverRadius: 6,
+        pointRadius: 5,
+        pointHoverRadius: 8,
         yAxisID: "y1",
       },
     ],
   };
-  // cái này là để fix các màu chữ ở trên
+
   const chartOptions = {
     responsive: true,
     maintainAspectRatio: false,
@@ -124,25 +139,30 @@ const Chart = ({ isDarkMode = false }) => {
       legend: {
         position: "top",
         labels: {
-          color: isDarkMode ? "white" : "#333", // đây mấy cái chữ cường độ ánh sáng
-          font: { size: 12, weight: "bold" },
+          // THAY ĐỔI: Sử dụng màu trắng lạnh
+          color: COLOR_TEXT_LIGHT,
+          font: { size: 14, weight: "bold" },
+          padding: 20, // Khoảng cách lớn hơn
         },
       },
       title: {
         display: true,
-        text: "Biểu đồ Ánh sáng, Nhiệt độ & Độ ẩm", // cái này tuong tự
-        color: isDarkMode ? "white" : "#333",
-        font: { size: 16, weight: "bold" },
+        text: "BIỂU ĐỒ TRỰC QUAN HÓA THỜI GIAN THỰC",
+        // THAY ĐỔI: Sử dụng màu trắng lạnh
+        color: COLOR_TEXT_LIGHT,
+        font: { size: 18, weight: "bold" },
+        padding: 20,
       },
       tooltip: {
-        backgroundColor: "rgba(0, 0, 0, 0.8)",
-        titleColor: "#fff",
-        bodyColor: "#fff",
+        backgroundColor: COLOR_BG_TOOLTIP,
+        titleColor: COLOR_TEXT_LIGHT,
+        bodyColor: COLOR_TEXT_LIGHT,
         callbacks: {
           label: (context) => {
             const label = context.dataset.label || "";
-            if (label.includes("Nhiệt độ")) return `${label}: ${context.raw}°C`;
-            if (label.includes("Độ ẩm")) return `${label}: ${context.raw}%`;
+            if (label.includes("Temperature"))
+              return `${label}: ${context.raw}°C`;
+            if (label.includes("Humidity")) return `${label}: ${context.raw}%`;
             return `${label}: ${context.raw}`;
           },
         },
@@ -155,37 +175,50 @@ const Chart = ({ isDarkMode = false }) => {
         title: {
           display: true,
           text: "Ánh sáng (lux)",
-          color: isDarkMode ? "white" : "#ffca05",
+          color: COLOR_LIGHT_LINE, // Màu Title theo màu line
+          font: { size: 14, weight: "bold" },
         },
         grid: {
-          color: isDarkMode ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)",
+          color: COLOR_GRID_LINE, // Đường lưới sáng
+          borderDash: [5, 5], // Đường đứt nét nhẹ
         },
-        ticks: { color: isDarkMode ? "white" : "#ffca05" },
+        ticks: {
+          color: COLOR_LIGHT_LINE, // Màu ticks theo màu line
+          font: { size: 12 },
+        },
       },
       y1: {
         beginAtZero: true,
         position: "right",
         title: {
           display: true,
-          text: "Nhiệt độ / Độ ẩm",
-          color: isDarkMode ? "white" : "#ff6384",
+          text: "Nhiệt độ (°C) / Độ ẩm (%)",
+          color: COLOR_HUMIDITY_LINE, // Màu Title theo màu nhấn
+          font: { size: 14, weight: "bold" },
         },
-        grid: { drawOnChartArea: false },
-        ticks: { color: isDarkMode ? "white" : "#36a2eb" },
+        grid: {
+          drawOnChartArea: false,
+          color: COLOR_GRID_LINE,
+        },
+        ticks: {
+          color: COLOR_HUMIDITY_LINE, // Màu ticks theo màu nhấn
+          font: { size: 12 },
+        },
       },
       x: {
         grid: {
-          color: isDarkMode ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)",
+          color: COLOR_GRID_LINE,
         },
         ticks: {
-          color: isDarkMode ? "white" : "#666",
-          maxTicksLimit: 20,
-          font: { size: 10 },
+          color: COLOR_TEXT_LIGHT, // Ticks màu trắng lạnh
+          maxTicksLimit: 10, // Giảm số lượng ticks trên trục X
+          font: { size: 11 },
         },
         title: {
           display: true,
-          text: "Thời gian",
-          color: isDarkMode ? "white" : "#333",
+          text: "TIME",
+          color: COLOR_TEXT_LIGHT,
+          font: { size: 14, weight: "bold" },
         },
       },
     },

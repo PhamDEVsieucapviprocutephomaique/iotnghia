@@ -1,305 +1,395 @@
+// Profilescss.scss (Giao diện Deep Emerald/Graphite)
+
+// Định nghĩa biến màu sắc mới
+$primary-color: #004d40; // Xanh ngọc lục bảo đậm (Text, Label)
+$accent-color: #4db6ac; // Xanh ngọc sáng (Buttons, Hover, Focus)
+$light-bg: #fafafa; // Nền sáng chính (Trắng ngà)
+$card-bg: #ffffff; // Nền Card
+$border-color: #e0e0e0; // Màu border/shadow
+$text-color: #333333; // Màu chữ
+$success-color: #2e7d32; // Xanh lá đậm hơn (Save button)
+$primary-dark: #2c3a4d;
+
 .profile-container {
-    display           : flex;
-    justify-content   : center;
-    align-items       : center;
-    min-height        : 100vh;
-    background        : linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    padding           : 20px;
-    font-family       : 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    // border         : 1px solid red
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: $primary-dark;
+  padding: 30px;
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  //   background: red;
 }
 
 .profile-card {
-    background   : white;
-    border-radius: 12px;
-    box-shadow   : 0 10px 30px rgba(0, 0, 0, 0.1);
-    padding      : 30px;
-    width        : 100%;
-    max-width    : 600px;
-    overflow     : hidden;
+  background: $card-bg;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Shadow sắc nét hơn */
+  padding: 40px;
+  width: 100%;
+  max-width: 900px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .profile-title {
-    text-align   : center;
-    color        : #2c3e50;
-    margin-bottom: 30px;
-    font-size    : 28px;
-    font-weight  : 600;
+  text-align: center;
+  color: $primary-color;
+  margin-bottom: 40px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 .profile-section {
-    display       : flex;
-    flex-direction: column;
-    gap           : 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
 
-    @media (min-width: 768px) {
-        flex-direction: row;
-    }
+  @media (min-width: 768px) {
+    flex-direction: row;
+    gap: 0;
+    border-top: 1px solid $border-color;
+    padding-top: 30px;
+  }
 }
 
+/* ===================================== */
+/* === PANEL 1: AVATAR (Cột trái) === */
+/* ===================================== */
 .avatar-section {
-    display       : flex;
-    flex-direction: column;
-    align-items   : center;
-    gap           : 15px;
-    flex          : 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  padding: 0 30px;
+
+  @media (min-width: 768px) {
+    border-right: 1px solid $border-color;
+    padding-right: 40px;
+    align-items: flex-start;
+  }
 }
 
 .avatar-preview {
-    width          : 150px;
-    height         : 150px;
-    border-radius  : 50%;
-    overflow       : hidden;
-    display        : flex;
-    align-items    : center;
-    justify-content: center;
-    border         : 3px solid #e0e6ed;
-    background     : #f8f9fa;
-    cursor         : default;
-    transition     : all 0.3s ease;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 5px solid $light-bg;
+  background: $light-bg;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), inset 0 0 10px rgba(0, 0, 0, 0.1);
+  cursor: default;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
 
-    &.editable {
-        cursor: pointer;
+  &.editable {
+    cursor: pointer;
 
-        &:hover {
-            border-color: #3498db;
-            transform   : scale(1.05);
+    &:hover {
+      border-color: $accent-color;
+      box-shadow: 0 0 0 5px rgba($accent-color, 0.3),
+        0 0 0 10px rgba($accent-color, 0.1);
+      transform: scale(1.02);
+      opacity: 0.9;
 
-            .avatar-placeholder {
-                background: rgba(52, 152, 219, 0.1);
-            }
-        }
+      .avatar-placeholder {
+        background: rgba($accent-color, 0.1);
+      }
     }
+  }
+  @media (max-width: 767px) {
+    width: 120px;
+    height: 120px;
+  }
 }
 
 .avatar-image {
-    width     : 100%;
-    height    : 100%;
-    object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .avatar-placeholder {
-    width          : 100%;
-    height         : 100%;
-    display        : flex;
-    align-items    : center;
-    justify-content: center;
-    color          : #7a8599;
-    font-size      : 14px;
-    text-align     : center;
-    padding        : 10px;
-    transition     : all 0.3s ease;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $primary-color;
+  font-size: 14px;
+  text-align: center;
+  padding: 10px;
+  transition: all 0.3s ease;
+  line-height: 1.4;
 }
 
+/* ===================================== */
+/* === PANEL 2: INPUT FIELDS (Cột phải) === */
+/* ===================================== */
 .info-section {
-    flex          : 2;
-    display       : flex;
-    flex-direction: column;
-    gap           : 20px;
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding-left: 30px;
 }
 
 .input-group {
-    display       : flex;
-    flex-direction: column;
-    gap           : 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .input-group label {
-    font-weight: 600;
-    color      : #2c3e50;
-    font-size  : 14px;
+  font-weight: 600;
+  color: $primary-color;
+  font-size: 15px;
 }
 
 .input-group input {
-    padding      : 12px 15px;
-    border       : 2px solid #e0e6ed;
-    border-radius: 8px;
-    font-size    : 16px;
-    transition   : all 0.3s ease;
+  padding: 14px 18px;
+  border: 1px solid $border-color;
+  border-radius: 8px; /* Giảm bo góc nhẹ */
+  font-size: 16px;
+  color: $text-color;
+  background: $light-bg;
+  transition: all 0.3s ease;
 
-    &:focus {
-        outline     : none;
-        border-color: #3498db;
-        box-shadow  : 0 0 0 3px rgba(52, 152, 219, 0.1);
-    }
+  &:focus {
+    outline: none;
+    border-color: $accent-color;
+    background: $card-bg;
+    box-shadow: 0 0 0 3px rgba($accent-color, 0.2); /* Shadow đậm hơn */
+  }
 }
 
 .view-mode-text {
-    padding      : 12px 15px;
-    background   : #f8f9fa;
-    border-radius: 8px;
-    font-size    : 16px;
-    border       : 1px solid #e9ecef;
-    min-height   : 46px;
-    display      : flex;
-    align-items  : center;
-    width        : 360px;
-    overflow     : hidden;
+  padding: 14px 18px;
+  background: $light-bg;
+  border-radius: 8px;
+  font-size: 16px;
+  border: 1px solid $border-color;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  word-break: break-word;
+  overflow: hidden;
+  color: $text-color;
 
-    a {
-        color          : #3498db;
-        text-decoration: none;
+  a {
+    color: $primary-color;
+    text-decoration: none;
+    font-weight: 500;
 
-        &:hover {
-            text-decoration: underline;
-        }
+    &:hover {
+      text-decoration: underline;
+      color: $accent-color;
     }
+  }
 }
 
-// PDF Upload Area
+/* --- Khu vực File Upload/Download --- */
+
+.postman-upload-area,
 .pdf-upload-area {
-    border       : 2px dashed #e0e6ed;
-    border-radius: 8px;
-    padding      : 20px;
-    text-align   : center;
-    background   : #f8f9fa;
-    cursor       : default;
-    transition   : all 0.3s ease;
+  border: 2px dashed $border-color;
+  border-radius: 8px;
+  padding: 15px 20px;
+  text-align: center;
+  background: $light-bg;
+  cursor: default;
+  transition: all 0.3s ease;
 
-    &.editable {
-        cursor: pointer;
+  &.editable {
+    cursor: pointer;
 
-        &:hover {
-            border-color: #3498db;
-            background  : rgba(52, 152, 219, 0.05);
-        }
+    &:hover {
+      border-color: $accent-color;
+      background: rgba($accent-color, 0.1);
     }
+  }
 }
 
 .file-selected,
 .file-placeholder {
-    display       : flex;
-    flex-direction: column;
-    align-items   : center;
-    gap           : 8px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
 }
 
-.file-icon,
+.file-icon {
+  font-size: 20px;
+  color: $accent-color;
+}
 .upload-icon {
-    font-size: 24px;
+  font-size: 20px;
+  color: $primary-color;
 }
 
 .file-name {
-    font-weight: 500;
-    color      : #2c3e50;
+  font-weight: 500;
+  color: $text-color;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.click-hint,
-.download-hint {
-    font-size : 12px;
-    color     : #7a8599;
-    margin-top: 5px;
+.click-hint {
+  font-size: 12px;
+  color: $text-color;
+  opacity: 0.7;
+  margin-left: auto;
 }
 
-// PDF Download Area
+/* File Download Area */
+.postman-download-area,
 .pdf-download-area {
-    .file-download {
-        border          : 2px solid #e0e6ed;
-        border-radius   : 8px;
-        padding         : 15px;
-        text-align      : center;
-        background      : #f8f9fa;
-        cursor          : pointer;
-        transition      : all 0.3s ease;
-        background-color: red;
-        width           : 300px;
+  .file-download {
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    padding: 14px 18px;
+    background: $card-bg;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* Shadow tinh tế */
 
-        &:hover {
-            border-color: #27ae60;
-            background  : rgba(39, 174, 96, 0.05);
-            transform   : translateY(-2px);
-        }
+    &:hover {
+      border-color: $success-color;
+      background: rgba($success-color, 0.05);
+      transform: translateY(-1px);
     }
+  }
+
+  .file-icon {
+    color: $success-color;
+    font-size: 22px;
+  }
 }
 
 .no-file {
-    color     : #7a8599;
-    font-style: italic;
-    padding   : 15px;
-    text-align: center;
+  color: #95a5a6;
+  font-style: italic;
+  padding: 14px 18px;
+  background: $light-bg;
+  border-radius: 8px;
+  border: 1px solid $border-color;
 }
 
 .file-input-hidden {
-    display: none;
+  display: none;
 }
 
+/* ===================================== */
+/* === ACTION BUTTONS (Nút Hành Động) === */
+/* ===================================== */
 .action-buttons {
-    margin-top: 30px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid $border-color;
+  text-align: right;
+
+  @media (max-width: 767px) {
     text-align: center;
+  }
 
-    button {
-        padding      : 12px 30px;
-        border       : none;
-        border-radius: 8px;
-        font-size    : 16px;
-        font-weight  : 600;
-        cursor       : pointer;
-        transition   : all 0.3s ease;
+  button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 150px;
 
-        &:hover {
-            transform : translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* Shadow nổi bật hơn */
     }
+  }
 }
 
 .save-btn {
-    background: #27ae60;
-    color     : white;
+  background: $success-color;
+  color: white;
 
-    &:hover {
-        background: #219653;
-    }
+  &:hover {
+    background: darken($success-color, 5%);
+  }
 }
 
 .edit-btn {
-    background: #3498db;
-    color     : white;
+  background: $accent-color;
+  color: $primary-color; /* Chữ màu đậm */
 
-    &:hover {
-        background: #2980b9;
-    }
+  &:hover {
+    background: darken($accent-color, 10%);
+    color: $card-bg; /* Chuyển sang chữ trắng khi hover */
+  }
 }
 
 // Hiệu ứng
 .profile-card {
-    animation: fadeIn 0.5s ease-in-out;
+  animation: slideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-@keyframes fadeIn {
-    from {
-        opacity  : 0;
-        transform: translateY(20px);
-    }
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
 
-    to {
-        opacity  : 1;
-        transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 // Responsive
 @media (max-width: 767px) {
-    .profile-container {
-        padding: 10px;
-    }
+  .profile-card {
+    padding: 25px;
+  }
 
-    .profile-card {
-        padding: 20px;
-    }
+  .profile-title {
+    font-size: 26px;
+    margin-bottom: 30px;
+  }
 
-    .profile-title {
-        font-size    : 24px;
-        margin-bottom: 20px;
-    }
+  .profile-section {
+    flex-direction: column;
+    border-top: none;
+    padding-top: 0;
+  }
 
-    .avatar-preview {
-        width : 120px;
-        height: 120px;
-    }
+  .avatar-section {
+    border-right: none;
+    padding: 10px 0 20px 0;
+    align-items: center;
+  }
 
-    .action-buttons button {
-        padding  : 10px 20px;
-        font-size: 14px;
+  .info-section {
+    padding-left: 0;
+  }
+
+  .action-buttons {
+    text-align: center;
+    button {
+      width: 100%;
+      min-width: unset;
     }
+  }
 }

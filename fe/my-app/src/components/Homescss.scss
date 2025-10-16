@@ -1,117 +1,159 @@
-//
-//dark mode
+// Homescss.scss (Phong cách Deep Cool Grey - Lạnh, Đậm nét nhưng Nền Nhẹ hơn)
 
-//
-//
+// Định nghĩa biến màu sắc mới
+$primary-dark: #2c3a4d; // Deep Slate Grey (Nền chính - Nhẹ hơn Midnight Blue)
+$secondary-dark: #3a475a; // Slightly Lighter Deep Grey (Nền Card/Cột - Nhẹ hơn Deep Navy)
+$accent-cyan: #00e6e6; // Electric Cyan (Highlight, Active)
+$text-light: #f0f6f9; // Màu chữ sáng (Trắng lạnh)
+$border-dark: #5c6a7d; // Màu border/divider mờ (phù hợp nền mới)
+$shadow-color: rgba(0, 0, 0, 0.4);
+$success-color: #2ecc71;
+$text-dim: #aeb6bf;
 
 .environment-monitor {
   width: 100%;
-  min-height: 100vh; // full height màn hình
-  background-color: #f8f9fa;
-  font-family: Arial, sans-serif;
-  border-radius: 10px;
+  min-height: 100vh;
+  // THAY ĐỔI: Nền chính là Deep Slate Grey
+  background-color: $primary-dark;
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
 }
 
 .title {
   text-align: center;
-  padding: 40px;
-  font-size: 60px;
-  font-weight: 600;
+  padding: 40px 20px 20px;
+  font-size: 50px;
+  font-weight: 800;
+  color: $text-light;
   flex-shrink: 0;
+  letter-spacing: 1.5px;
 }
 
 .monitor-header {
   display: flex;
   width: 100%;
-  height: 80px;
-  background-color: #ffffff;
-  border-bottom: 2px solid #e0e0e0;
+  height: 160px;
+  // THAY ĐỔI: Nền Header là Slightly Lighter Deep Grey
+  background-color: $secondary-dark;
   flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  box-sizing: border-box;
+  border-bottom: 3px solid $border-dark;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 .header-item {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
-  font-size: 16px;
+  font-weight: 700;
+  font-size: 22px;
   text-transform: uppercase;
-  color: #333;
-  border-right: 1px solid #e0e0e0;
 
-  &:last-child {
-    border-right: none;
+  height: 130px;
+  flex: 1;
+  margin: 0 15px;
+  border-radius: 8px;
+  box-shadow: 0 6px 15px $shadow-color;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  color: $text-light;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba($accent-cyan, 0.3);
+    border-color: $accent-cyan;
   }
 
-  &.device-header {
-    background-color: #e3f2fd;
-    color: #1976d2;
-    flex: 1;
-  }
-
+  // Tông màu giữ nguyên để nổi bật
   &.light-header {
-    background-color: #fff3e0;
-    color: #f57c00;
-    flex: 1;
+    background: #5e6b7b;
+    color: #f1c40f;
   }
 
   &.humidity-header {
-    background-color: #e8f5e8;
-    color: #388e3c;
-    flex: 1;
+    background: #16a085;
+    color: $text-light;
   }
 
   &.temperature-header {
-    background-color: #ffebee;
-    color: #d32f2f;
-    flex: 1;
+    background: #c0392b;
+    color: $text-light;
+  }
+
+  span {
+    font-size: 38px;
+    font-weight: 900;
+    margin-top: 5px;
   }
 }
 
 .monitor-content {
   display: flex;
   width: 100%;
-  flex: 1; // chiếm toàn bộ chiều cao còn lại
+  flex: 1;
+  padding: 40px;
+  box-sizing: border-box;
 }
 
 .content-column {
   display: flex;
   flex-direction: column;
-  border-right: 1px solid #e0e0e0;
-
-  &:last-child {
-    border-right: none;
-  }
+  // THAY ĐỔI: Nền cột là Slightly Lighter Deep Grey
+  background-color: $secondary-dark;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px $shadow-color;
+  overflow: hidden;
 }
 
 .column-content {
-  flex: 1; // chiếm toàn bộ chiều cao column
+  flex: 1;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 30px;
   box-sizing: border-box;
 }
 
-.device-column {
-  background-color: #f5fbff;
-  flex: 1;
-  min-width: 300px;
+// Tiêu đề Cột Thiết bị
+.device-header-title {
   display: flex;
-  flex-direction: column;
-  justify-content: center; // nút giữ giữa theo chiều dọc
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+  color: $text-light;
+  padding: 20px 0;
+  background-color: $primary-dark; // Nền Xám Đậm chính
+  border-bottom: 2px solid $accent-cyan;
+  flex-shrink: 0;
+  letter-spacing: 2px;
 }
 
+// Cột Thiết bị (Device Column) - BÊN PHẢI
+.device-column {
+  flex: 1;
+  min-width: 320px;
+  margin-left: 30px;
+  order: 2;
+  border-right: none;
+  background-color: $secondary-dark;
+}
+
+// Cột Biểu đồ (Combined Column) - BÊN TRÁI
 .combined-column {
-  //   background: red;
   flex: 3;
-  display: flex;
-  flex-direction: column;
+  order: 1;
+  background-color: $secondary-dark;
 }
 
 .button-container {
@@ -119,392 +161,116 @@
   flex-direction: column;
   gap: 30px;
   width: 100%;
-  max-width: 280px;
+  max-width: 300px;
 }
 
 .toggle-item {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 25px;
   width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 15px;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    padding-left: 5px;
+  }
 }
 
 .toggle-btn {
   display: flex;
   align-items: center;
   width: 80px;
-  height: 34px;
-  background: #f0f0f0;
-  border: 2px solid #ddd;
-  border-radius: 25px;
-  padding: 2px;
+  height: 36px;
+  background: #6c7a89;
+  border: 2px solid #5a6673;
+  border-radius: 18px;
+  padding: 3px;
   cursor: pointer;
   position: relative;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   flex-shrink: 0;
 
   &.active {
-    background: #4caf50;
-    border-color: #4caf50;
+    background: $accent-cyan;
+    border-color: darken($accent-cyan, 10%);
+    box-shadow: 0 0 15px rgba($accent-cyan, 0.6);
 
     .toggle-slider {
-      transform: translateX(46px);
-    }
-
-    .toggle-text {
-      color: white;
-      transform: translateX(-10px);
+      transform: translateX(42px);
     }
   }
 }
 
-.toggle-text {
-  position: absolute;
-  left: 12px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #888;
-  transition: all 0.3s ease;
-  pointer-events: none;
-}
-
 .toggle-slider {
-  width: 26px;
-  height: 26px;
-  background: white;
+  width: 28px;
+  height: 28px;
+  background: $text-light;
   border-radius: 50%;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
 }
 
 .toggle-label {
   font-weight: 600;
-  color: #333;
-  font-size: 16px;
+  color: $text-light;
+  font-size: 18px;
   white-space: nowrap;
-  min-width: 120px;
+  min-width: 100px;
 }
 
 .data-display {
   width: 100%;
-  height: 100%; // chiếm toàn bộ chiều cao column
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  //   background-color: red;
-  border: 2px dashed #ccc;
-  border-radius: 8px;
-  margin-left: 1px; // dịch sang trái 1px
+  border: 2px solid $border-dark;
+  border-radius: 10px;
   box-sizing: border-box;
-
-  span {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 16px;
-    font-weight: 500;
-    text-align: center;
-  }
+  // THAY ĐỔI: Nền Data Display là Deep Slate Grey (như nền chính)
+  background-color: $primary-dark;
+  padding: 15px;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
 }
 
-// Responsive design
-@media (max-width: 768px) {
-  .environment-monitor {
-    min-height: auto;
-    height: auto;
-  }
-
-  .title {
-    padding: 20px;
-    font-size: 40px;
-  }
-
-  .monitor-header {
-    height: 60px;
-    flex-wrap: wrap;
-  }
-
-  .header-item {
-    font-size: 12px;
-    padding: 10px;
-    flex: 1 0 50%;
-  }
-
-  .monitor-content {
-    flex-direction: column;
-    height: auto;
-  }
-
-  .content-column {
-    min-height: 150px;
-    border-right: none;
-    border-bottom: 1px solid #e0e0e0;
-  }
-
-  .device-column {
-    min-width: auto;
-    flex: 1;
-  }
-
-  .combined-column {
-    flex: 1;
-  }
-
-  .data-display {
-    width: 100%;
-    height: 100%;
-    margin-left: 0;
-  }
-
-  .button-container {
-    gap: 20px;
-    max-width: none;
-  }
-
-  .toggle-item {
-    gap: 15px;
-    justify-content: center;
-  }
-
-  .toggle-btn {
-    width: 70px;
-    height: 30px;
-
-    &.active {
-      .toggle-slider {
-        transform: translateX(40px);
-      }
-    }
-  }
-
-  .toggle-slider {
-    width: 22px;
-    height: 22px;
-  }
-
-  .toggle-text {
-    font-size: 11px;
-    left: 10px;
-  }
-
-  .toggle-label {
-    font-size: 14px;
-    min-width: 100px;
-  }
-}
-
-@media (max-width: 480px) {
-  .header-item {
-    font-size: 10px;
-    padding: 8px;
-  }
-
-  .toggle-item {
-    gap: 10px;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .toggle-btn {
-    width: 60px;
-    height: 28px;
-
-    &.active {
-      .toggle-slider {
-        transform: translateX(32px);
-      }
-
-      .toggle-text {
-        transform: translateX(-8px);
-      }
-    }
-  }
-
-  .toggle-slider {
-    width: 20px;
-    height: 20px;
-  }
-
-  .toggle-text {
-    font-size: 10px;
-    left: 8px;
-  }
-
-  .toggle-label {
-    font-size: 12px;
-    min-width: auto;
-  }
-
-  .data-display span {
-    font-size: 14px;
-  }
-}
-
-.combined-column {
-  //   background: red;
-  flex: 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: center; // để biểu đồ căn giữa theo chiều dọc
-}
-
-.data-display {
-  width: 100%;
-  height: 80%; // giảm từ 100% xuống 80%
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  //   background-color: red;
-  border: 2px dashed #ccc;
-  border-radius: 8px;
-  margin-left: 1px;
-  box-sizing: border-box;
-
-  span {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 16px;
-    font-weight: 500;
-    text-align: center;
-  }
-}
+/* --- DEVICE ICONS --- */
 .device-icon {
   display: inline-block;
-  margin-left: 10px;
-  font-size: 24px;
-  transition: all 0.3s ease;
-  opacity: 0.3;
-}
-
-/* ON trạng thái */
-.device-icon.on {
-  opacity: 1;
-}
-
-/* Quạt quay */
-.fan-icon.on {
-  animation: spin 1s linear infinite;
-}
-
-/* Bông tuyết (Điều hòa) */
-.ac-icon.on {
-  animation: snow 2s linear infinite;
-}
-
-/* Đèn sáng */
-.led-icon.on {
-  color: #ffeb3b;
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-/* Mô phỏng hạt tuyết rơi */
-@keyframes snow {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(5px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-.device-icon {
-  display: inline-block;
-  margin-left: 10px;
-  width: 24px;
-  height: 24px;
-  opacity: 0.3;
-  transition: opacity 0.3s ease;
-}
-
-.device-icon.on {
-  opacity: 1;
-}
-
-/* Đèn sáng */
-.led-icon.on {
-  color: #ffeb3b;
-}
-
-/* Quạt xoay */
-.fan-icon.on svg {
-  transform-origin: 32px 32px; /* tâm của SVG */
-  animation: fan-spin 1s linear infinite;
-}
-
-/* Điều hòa tuyết */
-.ac-icon.on {
-  animation: snow 2s linear infinite;
-}
-
-@keyframes fan-spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes snow {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(5px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
-.device-icon {
-  display: inline-block;
-  margin-left: 10px;
+  margin-left: auto;
   width: 50px;
   height: 50px;
-  opacity: 0.3;
-  transition: opacity 0.3s ease;
+  opacity: 0.5;
+  transition: opacity 0.3s ease, color 0.3s ease;
+  font-size: 35px;
+  color: $text-dim;
 }
 
 .device-icon.on {
   opacity: 1;
 }
 
-/* Đèn */
 .led-icon.on {
   color: #ffeb3b;
+  text-shadow: 0 0 8px #ffeb3b;
 }
 
-/* Quạt 3 cánh xoay */
 .fan-icon svg {
   transform-origin: 50% 50%;
+  fill: $accent-cyan;
 }
 
 .fan-icon.on svg {
-  animation: fan-spin 1s linear infinite;
+  animation: fan-spin 0.6s linear infinite;
 }
 
-/* Điều hòa tuyết */
 .ac-icon.on {
-  animation: snow 2s linear infinite;
+  color: #00bfff;
+  text-shadow: 0 0 5px #00bfff;
+  animation: snow 1.2s linear infinite;
 }
 
 @keyframes fan-spin {
@@ -518,60 +284,45 @@
 
 @keyframes snow {
   0% {
-    transform: translateY(0px);
+    opacity: 1;
   }
   50% {
-    transform: translateY(5px);
+    opacity: 0.8;
+    transform: translateY(4px);
   }
   100% {
+    opacity: 1;
     transform: translateY(0px);
   }
 }
-.sensor-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-left: 10px;
-  padding: 5px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.1);
-}
 
-.sensor-title {
-  font-weight: bold;
-  margin-bottom: 5px;
-}
-
-.sensor-content {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}
-
-.sensor-icon {
-  font-size: 24px;
-  margin-right: 8px;
-}
-
-.sensor-value {
-  font-size: 16px;
-  font-weight: bold;
-}
-.header-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 20px;
-  width: 100%;
-
-  .date-display {
-    font-size: 30px; /* x3 từ 16px */
-    font-weight: 500;
+// --- Responsive ---
+@media (max-width: 1024px) {
+  .monitor-header {
+    height: 130px;
+    padding: 0 20px;
   }
+  .header-item {
+    font-size: 18px;
+    span {
+      font-size: 32px;
+    }
+  }
+}
 
-  .pwd-text {
-    font-size: 30px; /* x3 từ 16px */
-    font-weight: 500;
-    margin-right: 100px;
+@media (max-width: 768px) {
+  .monitor-content {
+    flex-direction: column;
+    padding: 20px;
+  }
+  .combined-column {
+    order: 1;
+    min-height: 350px;
+  }
+  .device-column {
+    order: 2;
+    margin-left: 0;
+    margin-bottom: 20px;
+    background-color: $secondary-dark;
   }
 }

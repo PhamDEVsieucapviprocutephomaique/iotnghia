@@ -1,16 +1,32 @@
+// Datasensor.scss (Đã tối ưu hóa - Tăng Tương Phản Màu Chữ và Độ Đậm)
+
+// Định nghĩa biến màu sắc (Đã chỉnh sửa Text Colors)
+$primary-dark: #2c3a4d; // Deep Slate Grey (Nền chính)
+$secondary-dark: #3a475a; // Slightly Lighter Deep Grey (Nền Card/Controls)
+$accent-cyan: #00e6e6; // Electric Cyan (Highlight - Dùng cho chữ quan trọng)
+$text-light: #ffffff; // THAY ĐỔI: Sử dụng TRẮNG TINH để tăng độ tương phản
+$text-dim: #b0b8c0; // Màu chữ mờ sáng hơn một chút (cho thông tin phụ)
+$border-dark: #5c6a7d;
+$button-primary: #4a789a;
+$button-hover: #588fb7;
+$button-clear: #6c7a89;
+
 .sensor-data-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  height: 100vh;
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  background-color: $primary-dark;
+  font-weight: 500;
 
   h1 {
     text-align: center;
-    color: #2c3e50;
+    // MÀU NHẤN: Cho Tiêu đề chính
+    color: $accent-cyan;
     margin-bottom: 30px;
     font-size: 2.5rem;
-    font-weight: 600;
+    font-weight: 900;
   }
 }
 
@@ -20,16 +36,12 @@
   align-items: center;
   margin-bottom: 25px;
   padding: 20px;
-  background-color: #f8f9fa;
+  background-color: $secondary-dark;
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   flex-wrap: wrap;
   gap: 20px;
-
-  @media (max-width: 768px) {
-    flex-direction: column;
-    align-items: stretch;
-  }
+  border: 1px solid $border-dark;
 }
 
 .sort-controls {
@@ -39,29 +51,35 @@
   flex-wrap: wrap;
 
   label {
-    font-weight: 600;
-    color: #495057;
+    // MÀU NHẤN: Cho Label điều khiển
+    font-weight: 700;
+    color: $accent-cyan;
     white-space: nowrap;
   }
 
+  // Custom select style
   .sort-select,
-  .sort-order-select {
+  .sort-order-select,
+  .search-type-select {
     padding: 8px 12px;
-    border: 1px solid #ced4da;
+    border: 1px solid $border-dark;
     border-radius: 4px;
-    background-color: white;
+    background-color: $primary-dark;
+    color: $text-light; // TRẮNG: Giữ màu trắng cho text input/select
     cursor: pointer;
     font-size: 14px;
-    transition: border-color 0.3s ease;
+    transition: all 0.3s ease;
+    appearance: none;
+    font-weight: 600;
 
     &:focus {
       outline: none;
-      border-color: #007bff;
-      box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+      border-color: $accent-cyan;
+      box-shadow: 0 0 0 2px rgba($accent-cyan, 0.4);
     }
 
     &:hover {
-      border-color: #adb5bd;
+      border-color: $accent-cyan;
     }
   }
 }
@@ -72,22 +90,33 @@
   gap: 10px;
   flex-wrap: wrap;
 
+  .search-type-select {
+    &:disabled {
+      background-color: #4a5c71;
+      cursor: not-allowed;
+      color: $text-dim;
+    }
+  }
+
   .search-input {
     padding: 8px 12px;
-    border: 1px solid #ced4da;
+    border: 1px solid $border-dark;
     border-radius: 4px;
     font-size: 14px;
     min-width: 250px;
-    transition: border-color 0.3s ease;
+    transition: all 0.3s ease;
+    background-color: $primary-dark;
+    color: $text-light; // TRẮNG
+    font-weight: 500;
 
     &:focus {
       outline: none;
-      border-color: #007bff;
-      box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+      border-color: $accent-cyan;
+      box-shadow: 0 0 0 2px rgba($accent-cyan, 0.4);
     }
 
     &::placeholder {
-      color: #6c757d;
+      color: $text-dim;
     }
 
     @media (max-width: 480px) {
@@ -102,49 +131,55 @@
     border-radius: 4px;
     cursor: pointer;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 700;
     transition: all 0.3s ease;
     white-space: nowrap;
 
     &:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     }
 
     &:active {
       transform: translateY(0);
     }
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
   }
 
   .search-button {
-    background-color: #007bff;
+    background-color: $button-primary;
     color: white;
-    border-color: #007bff;
+    border-color: $button-primary;
 
     &:hover {
-      background-color: #0056b3;
-      border-color: #0056b3;
+      background-color: $button-hover;
+      border-color: $button-hover;
     }
   }
 
   .clear-search-button {
-    background-color: #6c757d;
+    background-color: $button-clear;
     color: white;
-    border-color: #6c757d;
+    border-color: $button-clear;
 
     &:hover {
-      background-color: #545b62;
-      border-color: #545b62;
+      background-color: darken($button-clear, 10%);
+      border-color: darken($button-clear, 10%);
     }
   }
 }
 
 .table-container {
-  background-color: white;
+  background-color: $secondary-dark;
   border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
   overflow: hidden;
   margin-bottom: 20px;
+  border: 1px solid $border-dark;
 
   .sensor-table {
     width: 100%;
@@ -155,34 +190,31 @@
     td {
       padding: 12px 15px;
       text-align: left;
-      border-bottom: 1px solid #e9ecef;
+      border-bottom: 1px solid $border-dark;
     }
 
     th {
-      background-color: #f8f9fa;
-      font-weight: 600;
-      color: #495057;
+      // MÀU NHẤN: Cho Header bảng
+      background-color: $primary-dark;
+      font-weight: 800;
+      color: $accent-cyan;
       cursor: pointer;
       user-select: none;
       transition: background-color 0.3s ease;
-      position: relative;
 
       &:hover {
-        background-color: #e9ecef;
-      }
-
-      &::after {
-        content: attr(data-sort-indicator);
-        margin-left: 5px;
-        font-size: 12px;
+        background-color: darken($primary-dark, 5%);
+        color: $text-light;
       }
     }
 
     tbody tr {
       transition: background-color 0.3s ease;
+      color: $text-light; // TRẮNG: Dữ liệu dùng màu trắng sáng
+      font-weight: 500;
 
       &:hover {
-        background-color: #f8f9fa;
+        background-color: darken($secondary-dark, 5%);
       }
 
       &:last-child td {
@@ -191,11 +223,30 @@
     }
 
     td {
-      color: #495057;
+      font-weight: 500;
+      color: $text-light; // TRẮNG: Dữ liệu dùng màu trắng sáng
 
       &:first-child {
-        font-weight: 500;
-        color: #007bff;
+        // MÀU NHẤN: Cho ID
+        font-weight: 700;
+        color: $accent-cyan;
+      }
+    }
+
+    .copy-time-btn {
+      padding: 6px 10px;
+      background-color: $button-primary;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+
+      &:hover {
+        background-color: $button-hover;
+        transform: scale(1.05);
       }
     }
   }
@@ -208,119 +259,94 @@
   margin-top: 30px;
   gap: 20px;
   padding: 20px;
-  background-color: #f8f9fa;
+  background-color: $secondary-dark;
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  border: 1px solid $border-dark;
 }
 
 .pagination-info {
   font-size: 14px;
-  color: #6c757d;
-  font-weight: 500;
+  font-weight: 600;
+  color: $text-dim; // MỜ: Cho thông tin phụ
+
+  .search-info {
+    // MÀU NHẤN: Cho thông tin tìm kiếm
+    color: $accent-cyan;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 1em;
+  }
 }
 
 .pagination-controls {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  flex-wrap: wrap;
   gap: 20px;
+  align-items: center;
 
   @media (max-width: 768px) {
     flex-direction: column;
-    align-items: center;
-    gap: 15px;
   }
 }
 
 .page-size-selector {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  color: #495057;
-  font-weight: 500;
+  gap: 8px;
+  // MÀU NHẤN: Cho label điều khiển phân trang
+  color: $accent-cyan;
 
-  label {
-    white-space: nowrap;
+  .page-size-control {
+    display: flex;
+    border: 1px solid $border-dark;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: $primary-dark;
+
+    &:focus-within {
+      border-color: $accent-cyan;
+      box-shadow: 0 0 0 2px rgba($accent-cyan, 0.4);
+    }
   }
 
-  @media (max-width: 768px) {
-    order: 2;
-  }
-}
+  .page-size-btn {
+    padding: 6px 12px;
+    border: none;
+    background-color: $secondary-dark;
+    color: $text-light;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-weight: 600;
 
-.page-size-control {
-  display: flex;
-  align-items: center;
-  border: 1px solid #ced4da;
-  border-radius: 4px;
-  overflow: hidden;
-  background-color: white;
-  transition: border-color 0.3s ease;
+    &:hover:not(:disabled) {
+      background-color: $button-primary;
+      color: white;
+    }
 
-  &:focus-within {
-    border-color: #007bff;
-    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
-  }
-}
+    &:first-child {
+      border-right: 1px solid $border-dark;
+    }
 
-.page-size-btn {
-  padding: 6px 12px;
-  border: none;
-  background-color: #f8f9fa;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 16px;
-  font-weight: 600;
-  color: #495057;
-  min-width: 36px;
-
-  &:hover:not(:disabled) {
-    background-color: #e9ecef;
-    color: #007bff;
+    &:last-child {
+      border-left: 1px solid $border-dark;
+    }
   }
 
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-    background-color: #f8f9fa;
+  .page-size-input {
+    width: 70px;
+    padding: 6px 8px;
+    border: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: $text-light;
+    background-color: $primary-dark;
+
+    &:focus {
+      outline: none;
+      background-color: darken($primary-dark, 5%);
+    }
   }
-
-  &:first-child {
-    border-right: 1px solid #ced4da;
-  }
-
-  &:last-child {
-    border-left: 1px solid #ced4da;
-  }
-}
-
-.page-size-input {
-  width: 70px;
-  padding: 6px 8px;
-  border: none;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 500;
-  color: #495057;
-  background-color: white;
-
-  &:focus {
-    outline: none;
-    background-color: #f8f9fa;
-  }
-
-  /* Remove arrows from number input */
-  &::-webkit-outer-spin-button,
-  &::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-
-  -moz-appearance: textfield;
-  appearance: textfield;
 }
 
 .pagination-buttons {
@@ -328,51 +354,37 @@
   gap: 8px;
   flex-wrap: wrap;
   justify-content: center;
-
-  @media (max-width: 768px) {
-    order: 1;
-  }
 }
 
 .pagination-button {
   padding: 8px 16px;
-  border: 1px solid #ced4da;
-  background-color: white;
+  border: 1px solid $border-dark;
+  background-color: $primary-dark;
   cursor: pointer;
   border-radius: 4px;
   transition: all 0.3s ease;
   font-size: 14px;
-  font-weight: 500;
-  color: #495057;
-  min-width: 44px;
+  font-weight: 600;
+  color: $text-light;
 
   &:hover:not(:disabled) {
-    background-color: #007bff;
-    color: white;
-    border-color: #007bff;
+    background-color: $accent-cyan;
+    color: $primary-dark;
+    border-color: $accent-cyan;
     transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  }
-
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
-    background-color: #f8f9fa;
+    box-shadow: 0 2px 4px rgba($accent-cyan, 0.3);
   }
 
   &.active {
-    background-color: #007bff;
-    color: white;
-    border-color: #007bff;
-    font-weight: 600;
+    background-color: $accent-cyan;
+    color: $primary-dark;
+    border-color: $accent-cyan;
+    font-weight: 800;
   }
 
-  &:first-child {
-    margin-right: 5px;
-  }
-
-  &:last-child {
-    margin-left: 5px;
+  &:disabled {
+    opacity: 0.4;
+    background-color: $primary-dark;
   }
 }
 
@@ -380,76 +392,10 @@
 .loading {
   text-align: center;
   padding: 40px;
-  color: #6c757d;
+  // MÀU NHẤN: Cho trạng thái loading
+  color: $accent-cyan;
   font-size: 16px;
-
-  &::after {
-    content: "...";
-    animation: dots 1.5s steps(4, end) infinite;
-  }
-}
-
-@keyframes dots {
-  0%,
-  20% {
-    color: rgba(0, 0, 0, 0);
-    text-shadow: 0.25em 0 0 rgba(0, 0, 0, 0), 0.5em 0 0 rgba(0, 0, 0, 0);
-  }
-  40% {
-    color: #6c757d;
-    text-shadow: 0.25em 0 0 rgba(0, 0, 0, 0), 0.5em 0 0 rgba(0, 0, 0, 0);
-  }
-  60% {
-    text-shadow: 0.25em 0 0 #6c757d, 0.5em 0 0 rgba(0, 0, 0, 0);
-  }
-  80%,
-  100% {
-    text-shadow: 0.25em 0 0 #6c757d, 0.5em 0 0 #6c757d;
-  }
-}
-
-/* Error state */
-.error-message {
-  text-align: center;
-  padding: 40px;
-  color: #dc3545;
-  background-color: #f8d7da;
-  border: 1px solid #f5c6cb;
-  border-radius: 8px;
-  margin: 20px 0;
-
-  .retry-button {
-    margin-top: 15px;
-    padding: 8px 20px;
-    background-color: #dc3545;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-
-    &:hover {
-      background-color: #c82333;
-    }
-  }
-}
-
-/* Empty state */
-.empty-state {
-  text-align: center;
-  padding: 60px 20px;
-  color: #6c757d;
-
-  .empty-icon {
-    font-size: 48px;
-    margin-bottom: 15px;
-    opacity: 0.5;
-  }
-
-  h3 {
-    margin-bottom: 10px;
-    color: #495057;
-  }
+  font-weight: 700;
 }
 
 /* Responsive design improvements */
@@ -457,117 +403,41 @@
   .sensor-data-container {
     padding: 15px;
   }
-
-  .controls-container {
-    padding: 15px;
-  }
-
-  .table-container {
-    .sensor-table {
-      font-size: 13px;
-
-      th,
-      td {
-        padding: 10px 12px;
-      }
+  .table-container .sensor-table {
+    font-size: 13px;
+    th,
+    td {
+      padding: 10px 12px;
     }
   }
 }
-
 @media (max-width: 768px) {
-  .sensor-data-container {
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 20px;
-    }
+  .sensor-data-container h1 {
+    font-size: 2rem;
   }
-
   .controls-container {
+    flex-direction: column;
     gap: 15px;
-    padding: 15px;
   }
-
-  .sort-controls {
-    justify-content: center;
-  }
-
   .search-container {
-    justify-content: center;
-
+    flex-direction: column;
+    width: 100%;
     .search-input {
-      flex: 1;
+      width: 100%;
       min-width: auto;
     }
   }
-
   .table-container {
     overflow-x: auto;
-
     .sensor-table {
       min-width: 600px;
     }
   }
-
   .pagination-controls {
+    flex-direction: column;
     gap: 15px;
   }
-
-  .page-size-selector {
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
-  }
 }
-
-@media (max-width: 480px) {
-  .sensor-data-container {
-    padding: 10px;
-  }
-
-  .controls-container {
-    padding: 12px;
-    gap: 12px;
-  }
-
-  .search-container {
-    flex-direction: column;
-    width: 100%;
-    gap: 8px;
-
-    .search-input {
-      width: 100%;
-    }
-
-    .search-button,
-    .clear-search-button {
-      width: 100%;
-    }
-  }
-
-  .pagination-buttons {
-    gap: 4px;
-  }
-
-  .pagination-button {
-    padding: 6px 12px;
-    min-width: 36px;
-    font-size: 13px;
-  }
-
-  .page-size-control {
-    .page-size-btn {
-      padding: 4px 8px;
-      min-width: 32px;
-    }
-
-    .page-size-input {
-      width: 60px;
-      padding: 4px 6px;
-    }
-  }
-}
-
-/* Animation for table rows */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -578,58 +448,54 @@
     transform: translateY(0);
   }
 }
-
 .sensor-table tbody tr {
   animation: fadeIn 0.3s ease-out;
 }
-
-/* Custom scrollbar for table */
 .table-container::-webkit-scrollbar {
   height: 8px;
 }
-
 .table-container::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 4px;
+  background: $secondary-dark;
 }
-
 .table-container::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
-  border-radius: 4px;
+  background: $border-dark;
 }
-
 .table-container::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
+  background: $button-primary;
 }
-.search-container {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+//
+// Thêm đoạn này vào file Datasensor.scss của bạn (thay thế đoạn cũ) fix lai de hien thi ro net chu next-pre
+.pagination-button {
+  padding: 8px 16px;
+  border: 1px solid $border-dark;
+  background-color: $primary-dark;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  font-size: 14px;
 
-  .search-type-select {
-    padding: 8px 12px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    background-color: white;
+  // FIX: Tăng độ ưu tiên cho màu chữ và độ đậm
+  font-weight: 700 !important; /* Đảm bảo độ đậm được áp dụng */
+  color: $text-light !important; /* Đảm bảo màu trắng sáng được áp dụng */
 
-    &:disabled {
-      background-color: #f5f5f5;
-      cursor: not-allowed;
-    }
+  &:hover:not(:disabled) {
+    background-color: $accent-cyan;
+    color: $primary-dark;
+    border-color: $accent-cyan;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba($accent-cyan, 0.3);
   }
 
-  .search-input {
-    // Giữ nguyên styles cũ
+  &.active {
+    background-color: $accent-cyan;
+    color: $primary-dark;
+    border-color: $accent-cyan;
+    font-weight: 900;
   }
 
-  .search-button,
-  .clear-search-button {
-    // Giữ nguyên styles cũ
+  &:disabled {
+    opacity: 0.4;
+    background-color: $primary-dark;
+    color: $text-dim !important; /* Chữ mờ hơn khi disabled */
   }
-}
-
-.search-info {
-  color: #666;
-  font-style: italic;
-  font-size: 0.9em;
 }

@@ -1,7 +1,6 @@
-import "../components/Homescss.scss";
 import React, { useState, useEffect, useRef } from "react";
+import "../components/Homescss.scss";
 import Chart from "./Chart";
-import "./darkmode.scss";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -14,8 +13,6 @@ const Home = () => {
   const [loadingled, setloadingled] = useState(false);
   const [loadingfan, setloadingfan] = useState(false);
   const [loadingair, setloadingair] = useState(false);
-
-  // const eventSourceRef = useRef(null);
 
   // ✅ 1. Lấy trạng thái ban đầu khi web load
   useEffect(() => {
@@ -95,11 +92,6 @@ const Home = () => {
         setloadingair(isOn);
         console.log(`❄️ AC ${isOn ? "ON" : "OFF"}`);
       }
-
-      // toast.success(`✅ ${device} đã ${isOn ? "bật" : "tắt"}`, {
-      //   position: "top-right",
-      //   autoClose: 2000,
-      // });
     };
     eventSource.onerror = (error) => {
       console.error(
@@ -109,21 +101,6 @@ const Home = () => {
       );
     };
   }, []);
-
-  // Dark mode
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const saved = localStorage.getItem("darkMode");
-    return saved ? JSON.parse(saved) : false;
-  });
-
-  useEffect(() => {
-    if (isDarkMode) {
-      document.body.classList.add("dark-mode");
-    } else {
-      document.body.classList.remove("dark-mode");
-    }
-    localStorage.setItem("darkMode", JSON.stringify(isDarkMode));
-  }, [isDarkMode]);
 
   // ✅ 3. Handle toggle - CHỈ GỬI LỆNH, SSE sẽ tự động cập nhật UI
   const handleDeviceToggle = async (device) => {
@@ -221,7 +198,11 @@ const Home = () => {
     const min = 15;
     const max = 40;
     const ratio = Math.min(Math.max((value - min) / (max - min), 0), 1);
-    return `rgb(${Math.floor(255 * ratio)}, 0, 0)`;
+    // Sử dụng màu đỏ/cam cho Light Mode
+    const r = Math.floor(255 * ratio);
+    const g = Math.floor(100 * (1 - ratio));
+    const b = Math.floor(50 * (1 - ratio));
+    return `rgb(${r}, ${g}, ${b})`;
   };
 
   const getHumidityColor = (value) => {
@@ -229,7 +210,11 @@ const Home = () => {
     const min = 0;
     const max = 100;
     const ratio = Math.min(Math.max(value / max, 0), 1);
-    return `rgb(0, ${Math.floor(150 + 105 * ratio)}, 255)`;
+    // Sử dụng màu xanh dương cho Light Mode
+    const r = Math.floor(150 * (1 - ratio));
+    const g = Math.floor(150 + 105 * ratio);
+    const b = Math.floor(255);
+    return `rgb(${r}, ${g}, ${b})`;
   };
 
   const getLightColor = (value) => {
@@ -237,55 +222,50 @@ const Home = () => {
     const min = 0;
     const max = 1000;
     const ratio = Math.min(Math.max(value / max, 0), 1);
-    return `rgb(${Math.floor(255)}, ${Math.floor(255 * ratio)}, 0)`;
+    // Sử dụng màu vàng/cam cho Light Mode
+    const r = Math.floor(255);
+    const g = Math.floor(150 + 105 * ratio);
+    const b = Math.floor(50 * (1 - ratio));
+    return `rgb(${r}, ${g}, ${b})`;
   };
 
   return (
     <div className="environment-monitor">
       <ToastContainer />
       <div className="header-container">
-        <div className="date-display">
-          {new Date().toLocaleDateString("vi-VN")}
-        </div>
-        <div className="pwd-text">
-          pwd-phamminhduc
-          <button
-            className="dark-mode-toggle"
-            onClick={() => setIsDarkMode(!isDarkMode)}
-          >
-            {isDarkMode ? "🌙 Dark" : "☀️ Light"}
-          </button>
-        </div>
+        {/* Đã xóa nút Dark Mode Toggle */}
       </div>
       <header className="monitor-header">
-        <div className="header-item device-header">Device</div>
         <div
           className="header-item light-header"
           style={{ color: getLightColor(light) }}
         >
-          Light : {light} lux
+          ☀️ Light : {light} lux
         </div>
+
         <div
           className="header-item humidity-header"
           style={{ color: getHumidityColor(hump) }}
         >
-          Humidity : {hump} %
+          💦 Humidity : {hump} %
         </div>
         <div
           className="header-item temperature-header"
           style={{ color: getTemperatureColor(temp) }}
         >
-          Temperature : {temp} ºC
+          🔥 Temperature : {temp} ºC
         </div>
       </header>
 
       <div className="monitor-content">
         <div className="content-column device-column">
+          <div className="device-header-title">DEVICE</div>
+
           <div className="column-content">
             <div className="button-container">
               {/* Đèn */}
               <div className="toggle-item">
-                <span className="toggle-label">Đèn</span>
+                <span className="toggle-label">LIGHT</span>
                 <button
                   className={`toggle-btn ${
                     loadingled && deviceStates.led ? "active" : ""
@@ -305,7 +285,7 @@ const Home = () => {
 
               {/* Quạt 3 cánh */}
               <div className="toggle-item">
-                <span className="toggle-label">Quạt</span>
+                <span className="toggle-label">FAN</span>
                 <button
                   className={`toggle-btn ${
                     deviceStates.fan && loadingfan ? "active" : ""
@@ -337,7 +317,7 @@ const Home = () => {
 
               {/* Điều hòa */}
               <div className="toggle-item">
-                <span className="toggle-label">Điều hòa</span>
+                <span className="toggle-label">AC</span>
                 <button
                   className={`toggle-btn ${
                     deviceStates.airConditioner && loadingair ? "active" : ""
@@ -361,7 +341,7 @@ const Home = () => {
         <div className="content-column combined-column">
           <div className="column-content">
             <div className="data-display">
-              <Chart isDarkMode={isDarkMode} />
+              <Chart /> {/* Đã xóa prop isDarkMode */}
             </div>
           </div>
         </div>
