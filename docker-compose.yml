@@ -6,10 +6,10 @@ services:
     container_name: iot_database
     environment:
       POSTGRES_DB: iot_database
-      POSTGRES_USER: iot_user
+      POSTGRES_USER: postgres # ✅ Đổi thành postgres
       POSTGRES_PASSWORD: 28092004
     ports:
-      - "5445:5444"
+      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
   backend:

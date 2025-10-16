@@ -87,15 +87,14 @@ WSGI_APPLICATION = 'iot.wsgi.application'
 #         'NAME': BASE_DIR / 'db.sqlite3',
 #     }
 # }
-
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'iot_database',  # Tên database
-        'USER': 'iot_user',  # User PostgreSQL
-        'PASSWORD': '28092004',  # Mật khẩu 
-        'HOST': 'localhost',  # Nếu dùng Docker, vẫn là localhost
-        'PORT': '5444',  # Cổng mặc định
+        'NAME': 'iot_database',
+        'USER': 'iot_user',        # ✅ Phải khớp với POSTGRES_USER
+        'PASSWORD': '28092004',    # ✅ Phải khớp với POSTGRES_PASSWORD
+        'HOST': 'db',              # ✅ Tên service database
+        'PORT': '5432',
     }
 }
 
